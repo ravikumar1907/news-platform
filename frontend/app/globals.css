@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--sidebar-width:200px}
+html,body,#__next{height:100%}
+.sidebar-left,.sidebar-right{position:fixed;top:0;bottom:0;width:var(--sidebar-width);z-index:40}
+.sidebar-left{left:0}.sidebar-right{right:0}
+.center-wrap{margin-left:calc(var(--sidebar-width)+1rem);margin-right:calc(var(--sidebar-width)+1rem)}
+@media (max-width:1024px){.sidebar-left,.sidebar-right{display:none}.center-wrap{margin-left:1rem;margin-right:1rem}}
+.news-marquee{overflow:hidden;white-space:nowrap;position:relative}
+.news-marquee .track{display:inline-block;white-space:nowrap;animation:marquee 24s linear infinite}
+.news-marquee .item{display:inline-block;vertical-align:top;margin-right:1rem}
+@keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.news-marquee:hover .track{animation-play-state:paused}
